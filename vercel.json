@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "client": {
+      "root": "client",
+      "framework": "vite"
+    },
+    "cms-api": {
+      "root": "server",
+      "framework": "express",
+      "buildCommand": "npm install"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "cms-api" } },
+    { "source": "/(.*)", "destination": { "service": "client" } }
+  ]
+}

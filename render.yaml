@@ -1,0 +1,19 @@
+# Backend (Express + Socket.IO needs a long-running host, so it lives on Render, not Vercel)
+services:
+  - type: web
+    name: cms-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_EMAIL
+        value: admin@demo.com
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false   # set to your Vercel URL, e.g. https://crowd-management.vercel.app
